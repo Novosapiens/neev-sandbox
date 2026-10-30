@@ -1,0 +1,14 @@
+name: ADR check
+
+# The logic lives in Neev (Novosapiens/neev, .github/workflows/adr-check.yml).
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  adr-check:
+    uses: Novosapiens/neev/.github/workflows/adr-check.yml@v1

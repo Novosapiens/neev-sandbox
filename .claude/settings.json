@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(neev-board *)",
+      "Bash(neev-state *)",
+      "Bash(gh issue view *)",
+      "Bash(gh issue list *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr merge *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git fetch *)",
+      "Bash(git checkout *)",
+      "Bash(git push -u origin *)",
+      "Bash(git push origin *)"
+    ]
+  }
+}
