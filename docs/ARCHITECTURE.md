@@ -39,3 +39,4 @@ flowchart LR
 ## Constraints and invariants
 
 {{Things that must stay true. Deviating from these requires an ADR.}}
+<!-- live test run202611010945375256 -->
