@@ -11,4 +11,4 @@ permissions:
 
 jobs:
   adr-check:
-    uses: Novosapiens/neev/.github/workflows/adr-check.yml@v1
+    uses: Novosapiens/neev/.github/workflows/adr-check.yml@141-sessions-start-the-top-todo-issue
