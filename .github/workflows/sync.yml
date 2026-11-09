@@ -1,0 +1,24 @@
+name: Sync the board
+
+# The logic lives in Neev (Novosapiens/neev, .github/workflows/sync.yml).
+# Keeps the board true without a session: a PR opened sets the issues it closes to In Review; an
+# issue closed or a PR merged runs `gh-board sync` (Done, cleared fields, unblocked issues, finished
+# epics). An issue opened, labelled or unlabelled `proposed` runs it too: removing the label
+# approves it (Proposed → Todo), and a labelled card moved out of Proposed goes back. Needs the
+# KIT_PROJECT_TOKEN secret; without it the job is skipped.
+on:
+  issues:
+    types: [closed, assigned, opened, labeled, unlabeled]
+  pull_request:
+    types: [opened, closed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    uses: Novosapiens/neev/.github/workflows/sync.yml@179-setup-files-a-plan-issue-instead
+    with:
+      neev_ref: 179-setup-files-a-plan-issue-instead
+    secrets: inherit
