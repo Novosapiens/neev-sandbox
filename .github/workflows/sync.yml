@@ -1,0 +1,28 @@
+name: Sync the board
+
+# The logic lives in Neev (Novosapiens/neev, .github/workflows/sync.yml).
+# Keeps the board true without a session: a PR opened sets the issues it closes to In Review; an
+# issue closed or a PR merged runs `gh-board sync` (Done, cleared fields, unblocked issues, finished
+# epics), which also promotes drafts approved on the board. Activity (an issue assigned or closed,
+# a PR opened or closed) turns on polling every 30 min for approvals; it stops after 2 quiet hours
+# (repo variable NEEV_ACTIVE). Needs the KIT_PROJECT_TOKEN secret; without it the job is skipped.
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # every 30 min, while NEEV_ACTIVE is true
+  issues:
+    types: [closed, assigned]
+  pull_request:
+    types: [opened, closed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    # A skipped job costs no Actions minutes, so a quiet repo doesn't pay for polling.
+    if: github.event_name != 'schedule' || vars.NEEV_ACTIVE == 'true'
+    uses: Novosapiens/neev/.github/workflows/sync.yml@161-board-spec-3-0-0-and
+    with:
+      neev_ref: 161-board-spec-3-0-0-and
+    secrets: inherit
