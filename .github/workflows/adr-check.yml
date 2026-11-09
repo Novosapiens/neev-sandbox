@@ -11,4 +11,4 @@ permissions:
 
 jobs:
   adr-check:
-    uses: Novosapiens/neev/.github/workflows/adr-check.yml@v1
+    uses: Novosapiens/neev/.github/workflows/adr-check.yml@194-cards-go-to-in-testing-when
