@@ -1,0 +1,33 @@
+name: Sync the board
+
+# The logic lives in Neev (Novosapiens/neev, .github/workflows/sync.yml).
+# Keeps the board true without a session: a PR opened sets the issues it closes to In Testing; an
+# issue closed or a PR merged runs `gh-board sync` (Done, cleared fields, unblocked issues, finished
+# epics). An issue opened, labelled or unlabelled `proposed` runs it too: removing the label
+# approves it (Proposed → Todo); a labelled card a person moved out of Proposed is approved too
+# (label removed), one the board's automation moved goes back. With Mergify, its queue check run
+# completing runs it too: a PR that left the queue sends its issue back to Todo. Needs the
+# KIT_PROJECT_TOKEN secret; without it the job is skipped.
+on:
+  # A fallback for what fires no event, such as a card dragged on the board (#291); a run
+  # skips when another synced in the last 20 min.
+  schedule:
+    - cron: "13,43 * * * *"
+  issues:
+    types: [closed, assigned, opened, labeled, unlabeled]
+  pull_request:
+    types: [opened, closed]
+  # Mergify's queue check run: a PR that left the queue goes back to Todo (#286).
+  check_run:
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    uses: Novosapiens/neev/.github/workflows/sync.yml@291-sync-has-a-scheduled-fallback-for
+    with:
+      neev_ref: 291-sync-has-a-scheduled-fallback-for
+    secrets: inherit
