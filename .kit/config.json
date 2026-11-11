@@ -22,9 +22,8 @@
         "Proposed": "64d8adaa",
         "Todo": "d2411953",
         "In Progress": "40a79d47",
-        "In Review": "512d78e0",
-        "Blocked": "a147c0ae",
-        "Deferred": "dff56a40",
+        "In Testing": "512d78e0",
+        "Blocked": "bfa79ef2",
         "Done": "8015a9b6"
       }
     },
@@ -89,12 +88,7 @@
       "options": {}
     },
     "Last session": {
-      "id": "PVTF_lADOFM_rls4BpZVFzhn1K0k",
-      "type": "DATE",
-      "options": {}
-    },
-    "Revisit when": {
-      "id": "PVTF_lADOFM_rls4BpZVFzhn1K0o",
+      "id": "PVTF_lADOFM_rls4BpZVFzhpbd8k",
       "type": "TEXT",
       "options": {}
     }
