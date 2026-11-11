@@ -1,6 +1,8 @@
 name: ADR check
 
 # The logic lives in Neev (Novosapiens/neev, .github/workflows/adr-check.yml).
+# An `arch-change` PR must add an ADR (docs/adr/<issue>-<slug>.md) and update the architecture doc;
+# with the KIT_PROJECT_TOKEN secret, `neev-adr check` also lints the ADR folder.
 on:
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
@@ -11,4 +13,7 @@ permissions:
 
 jobs:
   adr-check:
-    uses: Novosapiens/neev/.github/workflows/adr-check.yml@v1
+    uses: Novosapiens/neev/.github/workflows/adr-check.yml@dc733674920f6ee2fcbace4b9473f25e727fc398
+    with:
+      neev_ref: dc733674920f6ee2fcbace4b9473f25e727fc398
+    secrets: inherit
