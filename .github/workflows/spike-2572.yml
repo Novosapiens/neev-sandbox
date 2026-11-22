@@ -1,0 +1,31 @@
+name: spike-2572
+
+# Spike for Novosapiens/neev#2572, removed after it: does a push run on a
+# mergify/merge-queue/ branch get an environment's secret, and a pull request's run not?
+on:
+  push:
+    branches: ['mergify/merge-queue/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  with-env:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: spike-2572-write
+    steps:
+      - name: Is the environment's secret here?
+        env:
+          KEY: ${{ secrets.SPIKE_KEY }}
+        run: |
+          echo "event=$GITHUB_EVENT_NAME ref=$GITHUB_REF head_ref=$GITHUB_HEAD_REF"
+          if [ -n "$KEY" ]; then echo "secret: present"; else echo "secret: absent"; fi
+
+  ci-passed:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "event=$GITHUB_EVENT_NAME ref=$GITHUB_REF"
