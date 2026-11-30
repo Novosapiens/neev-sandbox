@@ -1,7 +1,0 @@
-name: Promote approved drafts
-on: workflow_dispatch
-jobs:
-  promote:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "dispatch from a branch"
