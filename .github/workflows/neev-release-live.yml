@@ -1,0 +1,28 @@
+name: Neev
+# The logic lives in Neev (Novosapiens/neev, .github/workflows/neev.yml); this caller changes only
+# when a job needs a new event or permission (the release job, #3249; Mergify's scopes, #3984), and `gh-board migrate` adds it. It subscribes to every event Neev's jobs use, and each job decides whether to act:
+# - sync keeps the board true without a session: an issue closed (a PR merged closes its issue)
+#   runs `gh-board sync` (Done, cleared fields, unblocked issues, finished epics); an issue opened,
+#   labelled or unlabelled `proposed` keeps the Proposed column following the label; Mergify's queue
+#   check run sends a PR that left the queue back to Todo; the schedule is a backstop for what fires
+#   no event, such as a PR opened by hand or closed without merging. PR events never run sync
+#   (#2648), so a sync GitHub cancels never shows as a failed check on a PR.
+# - release: a push to main of a project with `release: true` in .kit/config.json
+#   tags v<version> from the PR titles and publishes the GitHub Release.
+# - adr-check: an `arch-change` PR must add an ADR (docs/adr/<issue>-<slug>.md) and update the
+#   architecture doc; `neev-adr check` also lints the ADR folder.
+# Needs the KIT_PROJECT_TOKEN secret; without it the board jobs are skipped.
+on:
+  push:
+    branches:
+      - main
+permissions:
+  contents: write # the release job's tag and GitHub Release; the rest read
+  pull-requests: read
+  id-token: write # the mergify-scopes job's ID token, which Mergify takes in place of a key (#3984)
+jobs:
+  neev:
+    uses: Novosapiens/neev/.github/workflows/neev.yml@v1
+    secrets: inherit
+    with:
+      neev_ref: v1
