@@ -8,6 +8,5 @@
     "plan": "docs/PLAN.md",
     "architecture": "docs/ARCHITECTURE.md",
     "adr": "docs/adr"
-  },
-  "release": true
+  }
 }
